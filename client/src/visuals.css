@@ -1,0 +1,111 @@
+.st-constellation {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  aspect-ratio: 390 / 210;
+  pointer-events: none;
+}
+
+.st-activity,
+.st-coverage,
+.st-chart-empty {
+  --st-chart-grid: #e1e9e5;
+  --st-chart-muted: #64746c;
+  --st-chart-track: #e9efeb;
+  --st-chart-surface: #ffffff;
+}
+
+:is(.dark, [data-theme='dark'])
+  :is(.st-activity, .st-coverage, .st-chart-empty) {
+  --st-chart-grid: #374c42;
+  --st-chart-muted: #acc0b6;
+  --st-chart-track: #2e4438;
+  --st-chart-surface: #192c22;
+}
+
+.st-activity {
+  min-width: 0;
+  margin: 0;
+}
+.st-activity-plot {
+  min-width: 0;
+  width: 100%;
+}
+.st-chart-legend {
+  display: flex;
+  gap: 1.05rem;
+  margin: 0 0 0.8rem;
+}
+.st-chart-legend-item {
+  display: inline-flex;
+  gap: 0.42rem;
+  align-items: center;
+  color: var(--st-chart-muted);
+  font-size: 0.81rem;
+}
+.st-chart-legend-item i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+}
+.st-chart-tooltip {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.65rem 0.78rem;
+  font-size: 0.875rem;
+  background: var(--st-chart-surface);
+  border: 1px solid var(--st-chart-grid);
+  border-radius: 0.6rem;
+  box-shadow: 0 4px 16px #112d1b18;
+}
+.st-chart-tooltip b {
+  margin-left: auto;
+  padding-left: 0.55rem;
+}
+.st-chart-empty {
+  color: var(--st-chart-muted);
+  padding: 1.6rem 0;
+  font-size: 0.9rem;
+}
+.st-coverage {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.st-coverage li > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+}
+.st-coverage strong {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.st-coverage meter {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: 0.45rem;
+  appearance: none;
+  border: 0;
+  border-radius: 6px;
+  background: var(--st-chart-track);
+}
+.st-coverage meter::-webkit-meter-bar {
+  height: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--st-chart-track);
+}
+.st-coverage meter::-webkit-meter-optimum-value {
+  background: #29996b;
+  border-radius: 6px;
+}
+.st-coverage meter::-moz-meter-bar {
+  background: #29996b;
+  border-radius: 6px;
+}

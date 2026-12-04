@@ -1,0 +1,53 @@
+name: skilltwin
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    MONGODB_URI: ${COMPOSE_MONGODB_URI:-mongodb://mongo:27017/skilltwin?replicaSet=rs0}
+    REDIS_URL: redis://redis:6379
+    APP_ORIGIN: ${APP_ORIGIN:-http://localhost:4000}
+  volumes:
+    - uploads:/app/storage
+  depends_on:
+    mongo-init:
+      condition: service_completed_successfully
+    redis:
+      condition: service_healthy
+services:
+  api:
+    <<: *app
+    ports: ["127.0.0.1:4000:4000"]
+  worker:
+    <<: *app
+    command: ["node","server/worker.js"]
+  mongo:
+    image: mongo:8
+    command: ["mongod","--replSet","rs0","--bind_ip_all"]
+    volumes: ["mongo-data:/data/db"]
+    healthcheck:
+      test: ["CMD","mongosh","--quiet","--eval","db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  mongo-init:
+    image: mongo:8
+    depends_on:
+      mongo:
+        condition: service_healthy
+    entrypoint: ["mongosh","--host","mongo","--quiet","--eval"]
+    command:
+      - "try { rs.status() } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'mongo:27017'}]}) } while (!db.hello().isWritablePrimary) sleep(500)"
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--appendonly","yes","--maxmemory-policy","noeviction"]
+    volumes: ["redis-data:/data"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  mongo-data:
+  redis-data:
+  uploads:
+
